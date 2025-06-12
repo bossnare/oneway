@@ -1,8 +1,8 @@
 import { serve } from 'bun';
 import welcome from './index.html';
 
-const dir = import.meta.dir;
-const fileServer = import.meta.file;
+const dir = import.meta.dir; // get project dir
+const fileServer = import.meta.file; // get file server
 
 const server = serve({
   port: 3000,
@@ -11,10 +11,10 @@ const server = serve({
 
     '/ping': () =>
       Response.json({
-        greeting: 'Bonjour User',
+        greeting: 'Bonjour User 😄',
       }),
 
-    // visit, start quickly...
+    // visit, to get started quickly...
     '/bun': () => welcome,
   },
 
