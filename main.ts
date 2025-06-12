@@ -17,19 +17,21 @@ window.addEventListener('DOMContentLoaded', () => {
   document.body.append(button, output);
 
   // event handler
-  let loading: boolean = true;
   let data: Object;
+  let loading: boolean = true;
 
   button.addEventListener('click', () => {
     setTimeout(() => {
       data = fetchTest();
       console.log(data);
-      loading = !loading;
+      loading = false;
+
       console.log(loading);
     }, 1000);
 
-    console.log(data, loading);
     button.textContent = loading ? 'Loading...' : 'Fetch';
+
+    console.log(data, loading);
 
     output.textContent = '';
   });
