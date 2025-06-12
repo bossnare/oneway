@@ -1,0 +1,32 @@
+import { serve } from 'bun';
+import welcome from './index.html';
+
+const dir = import.meta.dir;
+const fileServer = import.meta.file;
+
+const server = serve({
+  port: 3000,
+  routes: {
+    '/': welcome,
+
+    '/ping': () =>
+      Response.json({
+        greeting: 'Bonjour User',
+      }),
+
+    // visit, start quickly...
+    '/bun': () => welcome,
+  },
+
+  development: {
+    hmr: true,
+    console: true,
+  },
+});
+
+// just info for development server - please don't touch it - calm
+console.log(`you work in directory of the project, at: ${dir}`);
+console.log(`File server in: ${fileServer}`);
+console.log(
+  `Application development run in http://localhost:${server.port}, visit if you wanrt to see magic hot reload`
+);
