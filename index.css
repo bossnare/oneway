@@ -1,3 +1,30 @@
 body {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  padding: 5px;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+}
+
+.output {
+  width: 20%;
+  border-radius: 5px;
+  background-color: aliceblue;
+  color: #161616;
+  margin-top: 5px;
+  padding: 5px;
 }
