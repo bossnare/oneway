@@ -2,7 +2,7 @@ import { file, serve } from 'bun';
 import welcome from './index.html';
 
 const dir = import.meta.dir; // get project dir
-const fileServer = import.meta.file; // get file server
+const fileServer = import.meta.file; // get file server runner
 
 const server = serve({
   port: 3000,
