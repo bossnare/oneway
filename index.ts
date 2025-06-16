@@ -32,5 +32,5 @@ const server = serve({
 console.log(`you work in directory of the project, at: ${dir}`);
 console.log(`File server in: ${fileServer}`);
 console.log(
-  `Application development run in http://localhost:${server.port}, visit if you wanrt to see magic hot reload`
+  `Application development run in http://localhost:${server.port}, visit if you want to see magic hot reload`
 );
