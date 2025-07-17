@@ -2,6 +2,9 @@ body {
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
   padding: 5px;
   margin: 0;
+  display: flex;
+  justify-content: center;
+  background-color: #03010e;
 }
 
 * {
@@ -33,20 +36,27 @@ button {
   display: flex;
   width: 50%;
   height: auto;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.languages {
+  min-height: 20px;
 }
 
 #javascript {
-  background: yellow;
+  background: rgb(238, 255, 0);
 }
 
 #rust {
-  background: red;
+  background: rgb(156, 5, 5);
 }
 
 #php {
-  background: violet;
+  background: rgb(64, 5, 204);
 }
 
 #python {
-  background: rgb(35, 114, 231);
+  background: rgb(14, 79, 177);
 }

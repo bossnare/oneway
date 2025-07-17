@@ -18,7 +18,7 @@ import './index.css';
 // };
 
 const languages = {
-  javascript: 200,
+  javascript: 90,
   python: 100,
   rust: 80,
   php: 150,
@@ -29,7 +29,8 @@ const per = getPercent(languages);
 window.addEventListener('DOMContentLoaded', () => {
   const html = per.map(([key, val]) => {
     return `
-      <div id="${key}" style="width: ${val}; height: 100%;" class="languages">${key} ${val}</div>
+      <div id="${key}" style="width: ${val}; height: 100%;" class="languages"></div>
+
     `;
   });
 
