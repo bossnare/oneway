@@ -7,7 +7,7 @@
     "@types/bun": "latest"
   },
   "scripts": {
-    "dev": "bun --hot index.ts"
+    "dev": "bun --hot src/index.ts"
   },
   "peerDependencies": {
     "typescript": "^5"
