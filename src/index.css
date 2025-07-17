@@ -4,7 +4,7 @@ body {
   margin: 0;
   display: flex;
   justify-content: center;
-  background-color: #03010e;
+  background-color: #020107;
 }
 
 * {
@@ -50,7 +50,7 @@ button {
 }
 
 #rust {
-  background: rgb(156, 5, 5);
+  background: rgb(119, 3, 3);
 }
 
 #php {

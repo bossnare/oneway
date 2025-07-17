@@ -18,10 +18,10 @@ import './index.css';
 // };
 
 const languages = {
-  javascript: 90,
+  javascript: 200,
   python: 100,
-  rust: 80,
-  php: 150,
+  rust: 50,
+  php: 10,
 };
 
 const per = getPercent(languages);
@@ -36,6 +36,15 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const container = document.getElementById('container') as HTMLDivElement;
   if (container) container.innerHTML += html.join('');
+
+  const expired = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+  const now = new Date();
+  const format = expired.toLocaleDateString('fr-FR', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  });
+  console.log((expired.getTime() - now.getTime()) / 1000, format);
 
   // append element
   // document.body.append(button, output);
