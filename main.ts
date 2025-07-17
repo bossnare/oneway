@@ -1,4 +1,5 @@
 // import { createElement } from './createElement';
+import './index.css';
 
 // const button = createElement('button', 'btn', 'Fetch') as HTMLButtonElement;
 // const output = createElement('pre', 'output') as HTMLPreElement;
