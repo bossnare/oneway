@@ -27,9 +27,15 @@ const languages = {
 const per = getPercent(languages);
 
 window.addEventListener('DOMContentLoaded', () => {
-  for (const [key, value] of per) {
-    console.log(`${key} => ${value}`);
-  }
+  const html = per.map(([key, val]) => {
+    return `
+      <div id="${key}" style="width: ${val}; height: 100%;" class="languages">${key} ${val}</div>
+    `;
+  });
+
+  const container = document.getElementById('container') as HTMLDivElement;
+  if (container) container.innerHTML += html.join('');
+
   // append element
   // document.body.append(button, output);
   // // event handler

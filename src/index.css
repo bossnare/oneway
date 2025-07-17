@@ -28,3 +28,25 @@ button {
   margin-top: 5px;
   padding: 5px;
 }
+
+.container {
+  display: flex;
+  width: 50%;
+  height: auto;
+}
+
+#javascript {
+  background: yellow;
+}
+
+#rust {
+  background: red;
+}
+
+#php {
+  background: violet;
+}
+
+#python {
+  background: rgb(35, 114, 231);
+}

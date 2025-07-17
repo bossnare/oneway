@@ -1,6 +1,6 @@
 export const getPercent = (obj: Record<string, number>) => {
   // get all values of obj
-  const values: string[] | number[] = Object.values(obj);
+  const values: number[] = Object.values(obj);
   const totalVal: number = values.reduce(
     (a: number, b: number): number => a + b
   ); // sum all values
