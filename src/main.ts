@@ -1,4 +1,5 @@
 // import { createElement } from './createElement';
+import { createElement } from './createElement';
 import { getPercent } from './getPercent';
 import './index.css';
 
@@ -50,7 +51,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const img = document.getElementById('example') as HTMLImageElement;
   const thief = new ColorThief();
-  console.log(thief);
+  const color = thief.getColor(img);
+  console.log(color);
+  const output = createElement('div', 'output', 'color');
 
   // append element
   // document.body.append(button, output);

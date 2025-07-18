@@ -26,7 +26,7 @@ button {
 .output {
   min-width: 20%;
   border-radius: 5px;
-  background-color: aliceblue;
+  /* background-color: aliceblue; */
   color: #161616;
   margin-top: 5px;
   padding: 5px;
