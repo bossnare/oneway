@@ -30,30 +30,33 @@ const languages = {
 const per = getPercent(languages);
 
 window.addEventListener('DOMContentLoaded', () => {
-  const html = per.map(([key, val]) => {
-    return `
-      <div id="${key}" style="width: ${val}; height: 100%;" class="languages"></div>
+  // const html = per.map(([key, val]) => {
+  //   return `
+  //     <div id="${key}" style="width: ${val}; height: 100%;" class="languages"></div>
 
-    `;
-  });
+  //   `;
+  // });
 
-  const container = document.getElementById('container') as HTMLDivElement;
-  if (container) container.innerHTML += html.join('');
+  // const container = document.getElementById('container') as HTMLDivElement;
+  // if (container) container.innerHTML += html.join('');
 
-  const expired = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
-  const now = new Date();
-  const format = expired.toLocaleDateString('fr-FR', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-  });
-  console.log((expired.getTime() - now.getTime()) / 1000, format);
+  // const expired = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+  // const now = new Date();
+  // const format = expired.toLocaleDateString('fr-FR', {
+  //   day: '2-digit',
+  //   month: 'long',
+  //   year: 'numeric',
+  // });
+  // console.log((expired.getTime() - now.getTime()) / 1000, format);
 
   const img = document.getElementById('example') as HTMLImageElement;
   const thief = new ColorThief();
   const color = thief.getColor(img);
   console.log(color);
   const output = createElement('div', 'output', 'color');
+  output.style.background = `rgb(${color})`;
+
+  document.body.append(output);
 
   // append element
   // document.body.append(button, output);
