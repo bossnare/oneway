@@ -52,16 +52,19 @@ window.addEventListener('DOMContentLoaded', () => {
   const img = document.getElementById('example') as HTMLImageElement;
   const thief = new ColorThief();
   const palette = thief.getPalette(img, 4);
-  console.log(palette);
-  const output = createElement('div', 'output');
+  console.log(`Palette: ${palette}`);
+  // const output = createElement('div', 'output');
 
-  palette.map((color) => {
-    console.log(color);
-  });
+  palette &&
+    palette.map((color, index) => {
+      const output = createElement('div', 'output');
+      output.style.background = `rgb(${color})`;
 
-  // output.style.background = `rgb(${color})`;
+      // return output
 
-  document.body.append(output);
+      console.log(`${index}: ${output}`);
+      document.body.append(output);
+    });
 
   // append element
   // document.body.append(button, output);
