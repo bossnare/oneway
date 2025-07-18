@@ -37,7 +37,7 @@ window.addEventListener('DOMContentLoaded', () => {
   //   `;
   // });
 
-  // const container = document.getElementById('container') as HTMLDivElement;
+  const container = document.getElementById('container') as HTMLDivElement;
   // if (container) container.innerHTML += html.join('');
 
   // const expired = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
@@ -51,19 +51,17 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const img = document.getElementById('example') as HTMLImageElement;
   const thief = new ColorThief();
-  const palette = thief.getPalette(img, 4);
+  const palette = thief.getPalette(img, 5);
   console.log(`Palette: ${palette}`);
   // const output = createElement('div', 'output');
 
   palette &&
     palette.map((color, index) => {
-      const output = createElement('div', 'output');
+      const output = createElement('div', 'output', `rgb(${color})`);
       output.style.background = `rgb(${color})`;
 
-      // return output
-
       console.log(`${index}: ${output}`);
-      document.body.append(output);
+      if (container) container.appendChild(output);
     });
 
   // append element
