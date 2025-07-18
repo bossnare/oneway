@@ -51,10 +51,15 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const img = document.getElementById('example') as HTMLImageElement;
   const thief = new ColorThief();
-  const color = thief.getColor(img);
-  console.log(color);
-  const output = createElement('div', 'output', 'color');
-  output.style.background = `rgb(${color})`;
+  const palette = thief.getPalette(img, 4);
+  console.log(palette);
+  const output = createElement('div', 'output');
+
+  palette.map((color) => {
+    console.log(color);
+  });
+
+  // output.style.background = `rgb(${color})`;
 
   document.body.append(output);
 
