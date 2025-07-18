@@ -2,6 +2,8 @@
 import { getPercent } from './getPercent';
 import './index.css';
 
+import ColorThief from 'colorthief';
+
 // const button = createElement('button', 'btn', 'Fetch') as HTMLButtonElement;
 // const output = createElement('pre', 'output') as HTMLPreElement;
 
@@ -45,6 +47,10 @@ window.addEventListener('DOMContentLoaded', () => {
     year: 'numeric',
   });
   console.log((expired.getTime() - now.getTime()) / 1000, format);
+
+  const img = document.getElementById('example') as HTMLImageElement;
+  const thief = new ColorThief();
+  console.log(thief);
 
   // append element
   // document.body.append(button, output);
