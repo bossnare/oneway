@@ -17,9 +17,6 @@ const server = serve({
 
     // visit, to get started quickly...
     '/bun': () => welcome,
-
-    '/package': new Response(file('./package.json')),
-
     '/README': new Response(file('./README.md')),
   },
 

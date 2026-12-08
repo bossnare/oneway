@@ -3,19 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bun</title>
+    <title>WhenToLeave</title>
+    <link href="./index.css" rel="stylesheet" />
+    <link href="./assets/icons/icon.svg" rel="icon" />
   </head>
   <body>
-    <img
-      width="450"
-      height="350"
-      style="object-fit: cover; border-radius: 10px"
-      id="example"
-      src="./Bun1.2.15.jpg"
-      alt="example"
-      loading="eager"
-    />
-    <div id="container" class="container"></div>
+    <div id="root">
+      <header id="landing-header">
+        <nav>
+          <img class="logo" src="./assets/icons/logomark.svg" />
+        </nav>
+      </header>
+      <section id="hero" class="section">
+        <h1 class="title">Leave at the right time. Every time.</h1>
+        <p class="paragraphe">Calculates your ideal deparature time based on your schedule, travel time, and preparation needs.</p>
+        <div class="button-actions">
+          <button class="btn btn-lg btn-primary">Plan my deparature</button>
+          <button class="btn btn-lg btn-outline">Explore features</button>
+        </div>
+      </section>
+    </div>
 
     <script src="/src/main.ts"></script>
   </body>
