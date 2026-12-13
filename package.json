@@ -12,8 +12,5 @@
   },
   "peerDependencies": {
     "typescript": "^5"
-  },
-  "dependencies": {
-    "colorthief": "^2.6.0"
   }
 }
