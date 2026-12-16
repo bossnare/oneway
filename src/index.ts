@@ -11,8 +11,8 @@ const server = serve({
 
     '/ping': () =>
       Response.json({
-        greeting: 'Bonjour User ❤️',
-        message: "Avy amin'ny admin 😒😂",
+        greeting: 'Welcome, you!',
+        message: 'From admin',
       }),
 
     // visit, to get started quickly...

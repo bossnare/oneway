@@ -14,7 +14,6 @@
   font-display: swap;
 }
 
-
 :root {
   --font-heading: 'Syne', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -94,7 +93,7 @@ body {
   background-color: var(--surface);
   color: var(--foreground);
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* page-wide grain, above everything but never in the way */
@@ -250,7 +249,11 @@ a {
   top: 0;
   z-index: 50;
   padding: 12px 0;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 94%, transparent), transparent);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--surface) 94%, transparent),
+    transparent
+  );
 }
 
 #landing-header nav {
@@ -353,7 +356,11 @@ a {
   background-size: 200px 200px;
   mix-blend-mode: soft-light;
   /* same shape as the glow, so the noise fades out with it */
-  -webkit-mask: radial-gradient(closest-side at 58% 46%, #000 20%, transparent 100%);
+  -webkit-mask: radial-gradient(
+    closest-side at 58% 46%,
+    #000 20%,
+    transparent 100%
+  );
   mask: radial-gradient(closest-side at 58% 46%, #000 20%, transparent 100%);
 }
 
@@ -381,22 +388,30 @@ a {
 .ticket-main {
   padding: 28px 28px 30px;
   -webkit-mask:
-    radial-gradient(circle 13px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 13px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+    radial-gradient(circle 13px at 0 100%, #0000 97%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle 13px at 100% 100%, #0000 97%, #000) right / 51% 100%
+      no-repeat;
   mask:
-    radial-gradient(circle 13px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 13px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+    radial-gradient(circle 13px at 0 100%, #0000 97%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle 13px at 100% 100%, #0000 97%, #000) right / 51% 100%
+      no-repeat;
 }
 
 .ticket-stub {
   padding: 24px 28px 26px;
   border-top: 2px dashed color-mix(in srgb, var(--ticket-fg) 45%, transparent);
   -webkit-mask:
-    radial-gradient(circle 13px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 13px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+    radial-gradient(circle 13px at 0 0, #0000 97%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle 13px at 100% 0, #0000 97%, #000) right / 51% 100%
+      no-repeat;
   mask:
-    radial-gradient(circle 13px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 13px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+    radial-gradient(circle 13px at 0 0, #0000 97%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle 13px at 100% 0, #0000 97%, #000) right / 51% 100%
+      no-repeat;
 }
 
 .ticket-meeting {
@@ -722,7 +737,11 @@ input:focus-visible {
 }
 
 .seg-buffer {
-  background: repeating-linear-gradient(135deg, var(--foreground) 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--foreground) 0 2px,
+    transparent 2px 6px
+  );
   outline: 1px solid var(--foreground);
   outline-offset: -1px;
 }
