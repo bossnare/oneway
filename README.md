@@ -6,7 +6,7 @@
 
 Oneway tells you exactly when to leave. Enter your meeting time, how long the trip takes, how long you need to get ready and a safety buffer, and it works out your departure time and counts down to it.
 
-> **Status:** MVP. Check production deployement - https://onway-time.vercel.app .
+> **Status:** MVP. Check production deployement - https://oneway-time.vercel.app .
 
 ## Features
 
