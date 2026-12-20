@@ -1,14 +1,14 @@
 @font-face {
-  font-family: 'Syne';
-  src: url('./assets/fonts/Syne-Variable.ttf') format('truetype');
+  font-family: "Syne";
+  src: url("./assets/fonts/Syne-Variable.ttf") format("truetype");
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Inter';
-  src: url('./assets/fonts/Inter-Variable.ttf') format('truetype');
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-Variable.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -28,7 +28,7 @@
 }
 
 :root,
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --surface: #050004;
   --foreground: #ffd2fc;
@@ -42,14 +42,14 @@
   --border: #4a3a4a;
   --background: #231b1b;
   --glow: #e980fc;
-  --glow-a: rgb(233 128 252 / 0.55);
-  --glow-b: rgb(233 128 252 / 0.3);
+  --glow-a: rgb(233 128 252 / 0.34);
+  --glow-b: rgb(233 128 252 / 0.2);
   --grain-opacity: 0.1;
   --seg-prep: #7b4a85;
   --seg-travel: #e980fc;
 }
 
-:root[data-theme='light'] {
+:root[data-theme="light"] {
   color-scheme: light;
   --surface: #fbf3fb;
   --foreground: #1f1220;
@@ -63,8 +63,8 @@
   --border: #c2a8c2;
   --background: #fbf3fb;
   --glow: #e980fc;
-  --glow-a: rgb(233 128 252 / 0.7);
-  --glow-b: rgb(233 128 252 / 0.4);
+  --glow-a: rgb(162 28 184 / 0.28);
+  --glow-b: rgb(233 128 252 / 0.16);
   --grain-opacity: 0.14;
   --seg-prep: #d9a8e3;
   --seg-travel: #a21cb8;
@@ -101,7 +101,7 @@ body {
 
 /* page-wide grain, above everything but never in the way */
 body::after {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -224,7 +224,7 @@ a {
 }
 
 .btn-outline:hover,
-.btn-outline[aria-pressed='true'] {
+.btn-outline[aria-pressed="true"] {
   background: var(--input);
 }
 
@@ -279,8 +279,8 @@ a {
   width: 190px;
   aspect-ratio: 576.85 / 99.15;
   background-color: var(--foreground);
-  -webkit-mask: url('./assets/icons/logomark.svg') center / contain no-repeat;
-  mask: url('./assets/icons/logomark.svg') center / contain no-repeat;
+  -webkit-mask: url("./assets/icons/logomark.svg") center / contain no-repeat;
+  mask: url("./assets/icons/logomark.svg") center / contain no-repeat;
 }
 
 .nav-actions {
@@ -294,8 +294,8 @@ a {
   padding: 0;
 }
 
-:root[data-theme='dark'] .icon-moon,
-:root[data-theme='light'] .icon-sun {
+:root[data-theme="dark"] .icon-moon,
+:root[data-theme="light"] .icon-sun {
   display: none;
 }
 
@@ -343,16 +343,27 @@ a {
    No opacity/mask/filter on this element, so the blend reaches the page behind it. */
 .hero-glow {
   position: absolute;
-  inset: -90px -14% -40px 28%;
+  inset: -72px -12% -48px 18%;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 58% 46%, var(--glow-a), transparent 100%),
-    radial-gradient(closest-side at 18% 88%, var(--glow-b), transparent 100%);
+    radial-gradient(
+      ellipse 54% 62% at 70% 36%,
+      var(--glow-a) 0%,
+      color-mix(in srgb, var(--glow-a) 42%, transparent) 34%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 54% at 28% 76%,
+      var(--glow-b) 0%,
+      color-mix(in srgb, var(--glow-b) 42%, transparent) 36%,
+      transparent 78%
+    );
+  filter: blur(14px);
 }
 
 .hero-glow::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background-image: var(--grain);
@@ -544,9 +555,9 @@ a {
   gap: 16px;
 }
 
-input[type='text'],
-input[type='time'],
-input[type='number'] {
+input[type="text"],
+input[type="time"],
+input[type="number"] {
   width: 100%;
   height: 48px;
   padding-inline: 14px;
@@ -592,7 +603,7 @@ input:focus-visible {
 }
 
 .chip:hover,
-.chip[aria-pressed='true'] {
+.chip[aria-pressed="true"] {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--primary-foreground);
@@ -712,11 +723,11 @@ input:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.countdown-value[data-phase='late'] {
+.countdown-value[data-phase="late"] {
   color: #ff7a8a;
 }
 
-:root[data-theme='light'] .countdown-value[data-phase='late'] {
+:root[data-theme="light"] .countdown-value[data-phase="late"] {
   color: #b3122e;
 }
 

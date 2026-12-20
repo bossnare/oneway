@@ -15,13 +15,13 @@ export interface Favorite {
   travel: number;
 }
 
-export type Theme = 'dark' | 'light';
+export type Theme = "dark" | "light";
 
 const KEYS = {
-  form: 'wtl:form',
-  history: 'wtl:history',
-  favorites: 'wtl:favorites',
-  theme: 'wtl:theme',
+  form: "wtl:form",
+  history: "wtl:history",
+  favorites: "wtl:favorites",
+  theme: "wtl:theme",
 } as const;
 
 function read<T>(key: string, fallback: T): T {
@@ -55,7 +55,7 @@ export const storage = {
 
   loadTheme: (): Theme | null => {
     const value = read<string | null>(KEYS.theme, null);
-    return value === 'dark' || value === 'light' ? value : null;
+    return value === "dark" || value === "light" ? value : null;
   },
   saveTheme: (theme: Theme) => write(KEYS.theme, theme),
 };

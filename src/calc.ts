@@ -12,10 +12,10 @@ export interface Plan {
   meetingAt: Date;
 }
 
-export type Phase = 'upcoming' | 'preparing' | 'late' | 'over';
+export type Phase = "upcoming" | "preparing" | "late" | "over";
 
 const MINUTE = 60_000;
-const pad = (n: number) => String(n).padStart(2, '0');
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export function parseTime(value: string): [number, number] | null {
   const match = /^(\d{2}):(\d{2})$/.exec(value);
@@ -31,13 +31,17 @@ export function parseTime(value: string): [number, number] | null {
  * prepAt = leave - prep
  * If the meeting time already passed today, it means tomorrow.
  */
-export function computePlan(input: Inputs, now: Date = new Date()): Plan | null {
+export function computePlan(
+  input: Inputs,
+  now: Date = new Date(),
+): Plan | null {
   const time = parseTime(input.meeting);
   if (!time) return null;
 
   const meetingAt = new Date(now);
   meetingAt.setHours(time[0], time[1], 0, 0);
-  if (meetingAt.getTime() <= now.getTime()) meetingAt.setDate(meetingAt.getDate() + 1);
+  if (meetingAt.getTime() <= now.getTime())
+    meetingAt.setDate(meetingAt.getDate() + 1);
 
   const arriveAt = new Date(meetingAt.getTime() - input.buffer * MINUTE);
   const leaveAt = new Date(arriveAt.getTime() - input.travel * MINUTE);
@@ -47,24 +51,26 @@ export function computePlan(input: Inputs, now: Date = new Date()): Plan | null 
 
 export function getPhase(plan: Plan, now: Date = new Date()): Phase {
   const t = now.getTime();
-  if (t >= plan.meetingAt.getTime()) return 'over';
-  if (t >= plan.leaveAt.getTime()) return 'late';
-  if (t >= plan.prepAt.getTime()) return 'preparing';
-  return 'upcoming';
+  if (t >= plan.meetingAt.getTime()) return "over";
+  if (t >= plan.leaveAt.getTime()) return "late";
+  if (t >= plan.prepAt.getTime()) return "preparing";
+  return "upcoming";
 }
 
-export const formatClock = (date: Date) => `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+export const formatClock = (date: Date) =>
+  `${pad(date.getHours())}:${pad(date.getMinutes())}`;
 
-const dayStart = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+const dayStart = (date: Date) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
 
 /** "", "tomorrow" or "yesterday" relative to today. */
 export function dayLabel(date: Date, now: Date = new Date()): string {
   const diff = Math.round((dayStart(date) - dayStart(now)) / 86_400_000);
-  if (diff === 1) return 'tomorrow';
-  if (diff === -1) return 'yesterday';
+  if (diff === 1) return "tomorrow";
+  if (diff === -1) return "yesterday";
   if (diff > 1) return `in ${diff} days`;
   if (diff < -1) return `${-diff} days ago`;
-  return '';
+  return "";
 }
 
 /** 4452000 -> "1h 14m 12s" */
@@ -92,12 +98,19 @@ export function clampMinutes(value: unknown, max: number): number {
   return Math.min(n, max);
 }
 
-export function summaryText(input: Inputs, plan: Plan, destination: string): string {
-  const to = destination ? ` to ${destination}` : '';
-  const parts = [`Leave at ${formatClock(plan.leaveAt)}${to} for your ${input.meeting} meeting.`];
-  if (input.prep > 0) parts.push(`Start getting ready at ${formatClock(plan.prepAt)}.`);
+export function summaryText(
+  input: Inputs,
+  plan: Plan,
+  destination: string,
+): string {
+  const to = destination ? ` to ${destination}` : "";
+  const parts = [
+    `Leave at ${formatClock(plan.leaveAt)}${to} for your ${input.meeting} meeting.`,
+  ];
+  if (input.prep > 0)
+    parts.push(`Start getting ready at ${formatClock(plan.prepAt)}.`);
   const extras = [`travel ${formatMinutes(input.travel)}`];
   if (input.buffer > 0) extras.push(`buffer ${formatMinutes(input.buffer)}`);
-  parts.push(`(${extras.join(', ')})`);
-  return parts.join(' ');
+  parts.push(`(${extras.join(", ")})`);
+  return parts.join(" ");
 }

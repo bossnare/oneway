@@ -1,5 +1,5 @@
-import { file, serve } from 'bun';
-import welcome from './index.html';
+import { file, serve } from "bun";
+import welcome from "./index.html";
 
 const dir = import.meta.dir; // get project dir
 const fileServer = import.meta.file; // get file server runner
@@ -7,17 +7,17 @@ const fileServer = import.meta.file; // get file server runner
 const server = serve({
   port: 3000,
   routes: {
-    '/': welcome,
+    "/": welcome,
 
-    '/ping': () =>
+    "/ping": () =>
       Response.json({
-        greeting: 'Welcome, you!',
-        message: 'From admin',
+        greeting: "Welcome, you!",
+        message: "From admin",
       }),
 
     // visit, to get started quickly...
-    '/bun': () => welcome,
-    '/README': new Response(file('./README.md')),
+    "/bun": () => welcome,
+    "/README": new Response(file("./README.md")),
   },
 
   development: {
@@ -30,5 +30,5 @@ const server = serve({
 console.log(`you work on directory of the project, at: ${dir}`);
 console.log(`File server in: ${fileServer}`);
 console.log(
-  `Application development run on http://localhost:${server.port}, visit if you want to see magic hot reload`
+  `Application development run on http://localhost:${server.port}, visit if you want to see magic hot reload`,
 );
